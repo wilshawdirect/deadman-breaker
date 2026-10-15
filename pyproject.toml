@@ -1,0 +1,51 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "deadman-breaker"
+version = "0.1.0"
+description = "Dependency-free guardrails for autonomous agents that can spend money or take irreversible actions: an operator dead-man switch, a latching rolling-loss circuit breaker with a two-step human reset, and an approve-before-spend gate with an append-only audit log. Fails closed. Not a payment system and not access control."
+readme = "README.md"
+requires-python = ">=3.11"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "ADZ" }]
+keywords = ["guardrail", "circuit-breaker", "dead-man-switch", "agents", "human-in-the-loop", "audit-log", "safety"]
+classifiers = [
+  "Development Status :: 3 - Alpha",
+  "Intended Audience :: Developers",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Topic :: Software Development :: Libraries",
+  "Typing :: Typed",
+]
+dependencies = []
+
+[project.optional-dependencies]
+test = ["pytest>=7"]
+dev = ["pytest>=7", "ruff>=0.15,<0.16"]
+
+[project.scripts]
+deadman-breaker = "deadman_breaker.cli:main"
+
+[tool.setuptools]
+packages = ["deadman_breaker"]
+
+[tool.setuptools.package-data]
+deadman_breaker = ["py.typed"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+filterwarnings = ["error"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py311"
+
+[tool.ruff.format]
+line-ending = "lf"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP"]
