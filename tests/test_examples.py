@@ -102,9 +102,9 @@ def test_the_package_is_typed():
     assert (PACKAGE / "py.typed").exists()
 
 
-def test_the_licence_holder_is_exactly_adz():
+def test_the_licence_holder_is_exactly_wilshaw():
     licence = (ROOT / "LICENSE").read_text(encoding="utf-8")
-    assert "Copyright (c) 2026 ADZ\n" in licence and licence.startswith("MIT License")
+    assert "Copyright (c) 2026 Wilshaw\n" in licence and licence.startswith("MIT License")
 
 
 def test_text_files_use_lf_line_endings():
